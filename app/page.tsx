@@ -17,7 +17,7 @@ import {
   Truck,
   Users
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const phone = "5518996870570";
 const whatsappMessage =
@@ -81,6 +81,21 @@ const benefits = [
   }
 ];
 
+const heroImages = [
+  {
+    src: "/assets/img3.jpg",
+    alt: "Amostra de tapetes personalizados Kapazi",
+    width: 1440,
+    height: 1440
+  },
+  {
+    src: "/assets/img2.jpg",
+    alt: "Capacho personalizado sobre a grama",
+    width: 1080,
+    height: 1350
+  }
+];
+
 const steps = [
   ["Envie sua necessidade", "Fale com a equipe pelo WhatsApp e conte o que precisa."],
   ["Receba o projeto", "Desenvolvemos uma proposta personalizada para o ambiente."],
@@ -130,6 +145,15 @@ function CtaButton({
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [heroImageIndex, setHeroImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setHeroImageIndex((current) => (current + 1) % heroImages.length);
+    }, 4200);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#f7f7f5]">
@@ -181,14 +205,34 @@ export default function Home() {
 
           <div className="relative">
             <div className="absolute -inset-3 rounded-2xl border border-white/10" />
-            <Image
-              src="/assets/img2.jpg"
-              alt="Capacho personalizado sobre a grama"
-              width={1080}
-              height={1350}
-              priority
-              className="relative aspect-[4/5] w-full rounded-xl object-cover shadow-2xl shadow-black/35"
-            />
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl shadow-2xl shadow-black/35">
+              {heroImages.map((image, index) => (
+                <Image
+                  key={image.src}
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  priority={index === 0}
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                    heroImageIndex === index ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
+              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2">
+                {heroImages.map((image, index) => (
+                  <button
+                    key={image.src}
+                    type="button"
+                    onClick={() => setHeroImageIndex(index)}
+                    aria-label={`Mostrar imagem ${index + 1} do destaque`}
+                    className={`h-2.5 w-2.5 rounded-full transition ${
+                      heroImageIndex === index ? "bg-coral-500" : "bg-white/60"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
