@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const phone = "5518996870570";
+const phone = "5549988047255";
 const whatsappMessage =
   "Olá! Gostaria de solicitar um orçamento para pisos ou tapetes personalizados da Smith & Co.";
 const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(
@@ -198,7 +198,7 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <CtaButton />
               <span className="text-sm font-medium text-white/60">
-                Atendimento direto: (18) 99687-0570
+                Atendimento direto: (49) 9 8804-7255
               </span>
             </div>
           </div>
@@ -470,7 +470,7 @@ export default function Home() {
               rel="noreferrer"
               className="mt-2 inline-flex font-bold text-coral-600 hover:text-coral-700"
             >
-              WhatsApp: (18) 99687-0570
+              WhatsApp: (49) 9 8804-7255
             </a>
           </div>
         </div>
